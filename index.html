@@ -686,10 +686,10 @@ function renderEvolucao(){
     '<div class="bv">' + money0(vals[i]) + '</div><div class="bb" style="height:' + Math.max(2, vals[i] / mx * 100) + '%"></div></div>').join('');
   el('barsX').innerHTML = meses.map(m => '<span>' + mesCurto(m.competencia) + '</span>').join('');
   el('evoCorpo').innerHTML = meses.slice().reverse().map(m => {
-    const c = contas(m), ex = m.modelo === 'antigo' ? N(m.por_contrato) : N(m.bonus);
+    const c = contas(m);   // parte repassada ao parceiro, igual à tabela de cima
     return '<tr data-c="' + m.competencia + '" class="' + (m.competencia === P.competencia ? 'sel' : '') + '"><td class="m">' + esc(mesNome(m.competencia)) + '</td>' +
-      '<td class="n">' + num(m.novos) + '</td><td class="n">' + num(m.contratos) + '</td><td class="n">' + money(N(m.receita)) + '</td>' +
-      '<td class="n r">' + money(N(m.custos)) + '</td><td class="n">' + money(ex) + '</td>' +
+      '<td class="n">' + num(m.novos) + '</td><td class="n">' + num(m.contratos) + '</td><td class="n">' + money(c.rec) + '</td>' +
+      '<td class="n r">' + money(c.plat) + '</td><td class="n">' + money(c.extra) + '</td>' +
       '<td class="n ' + (c.liq < 0 ? 'neg' : 'pos') + '">' + money(c.liq) + '</td>' +
       '<td>' + (N(c.liq) > 0 ? '<span class="et ' + (m.status === 'pago' ? 'pago">Pago' : 'aberto">Em aberto') + '</span>' : '—') + '</td></tr>';
   }).join('');
